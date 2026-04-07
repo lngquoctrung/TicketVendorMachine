@@ -1,0 +1,37 @@
+﻿@model IEnumerable<TicketVendorMachine.Models.Destination>
+
+@{
+    ViewData["Title"] = "Mua Vé Metro";
+}
+
+<div class="text-center mt-5">
+    <h2 class="text-primary fw-bold">METRO BẾN THÀNH - CHỌN GA ĐẾN</h2>
+    <br />
+    <table class="table table-bordered table-hover shadow text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Tên Ga</th>
+                <th>Giá vé (VND)</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="align-middle fs-4 fw-bold">@item.StationName</td>
+                    <td class="align-middle fs-4 text-danger">@item.Price.ToString("N0")</td>
+                    <td>
+                        <a href="@Url.Action("Payment", "Ticket", new { destId = item.DestId, stationName = item.StationName, price = item.Price })" class="btn btn-success btn-lg">
+                            MUA VÉ
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-5 text-end">
+    <a asp-action="AdminList" class="btn btn-outline-secondary btn-sm">Dành cho Admin: Quản trị hệ thống</a>
+</div>
